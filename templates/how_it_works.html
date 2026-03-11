@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>How It Works</h1>
+<p>
+Our <b>Fake News Detection System</b> uses a trained Machine Learning model that can intelligently analyze 
+the content of any news article and classify it as <b>Real</b> or <b>Fake</b>.  
+It processes both text and linguistic patterns to ensure accurate predictions.
+</p>
+
+<ul style="list-style:none;font-size:18px;line-height:1.8em;padding:0;">
+  <li>📰 <b>Step 1:</b> Enter or paste any news content or headline you want to verify.</li>
+  <li>⚙️ <b>Step 2:</b> The system converts the text into feature vectors using NLP techniques.</li>
+  <li>🤖 <b>Step 3:</b> The pre-trained Machine Learning model predicts whether it’s <b>Fake</b> or <b>Real</b>.</li>
+  <li>📊 <b>Step 4:</b> You instantly get a result with confidence percentage.</li>
+</ul>
+
+<div style="display:flex;justify-content:center;gap:30px;margin-top:40px;flex-wrap:wrap;">
+  <img src="https://sp.yimg.com/ib/th/id/OIP.CTGi9zkOFgZOYEdE9l6MkQHaGp?pid=Api&w=148&h=148&c=7&dpr=2&rs=1"
+       alt="Fake News Detection Illustration 1"
+       style="width:260px;height:230px;object-fit:cover;border-radius:15px;box-shadow:0 0 20px rgba(255,255,255,0.3);">
+
+  <img src="https://up.yimg.com/ib/th/id/OIP.D6gXlBNn_ybVEvI0bU67vgHaF7?pid=Api&rs=1&c=1&qlt=95&w=141&h=113"
+       alt="Fake News Detection Illustration 2"
+       style="width:260px;height:230px;object-fit:cover;border-radius:15px;box-shadow:0 0 20px rgba(255,255,255,0.3);">
+</div>
+
+<p style="margin-top:40px;font-size:17px;max-width:700px;margin-left:auto;margin-right:auto;">
+This system empowers users to verify online information quickly and helps combat the spread of misinformation.
+It’s fast, accurate, and built for real-world use.
+</p>
+
+{% endblock %}

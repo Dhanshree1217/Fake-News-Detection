@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>News Detection | Fake News Detection</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+body {
+    margin:0; font-family:'Poppins',sans-serif; min-height:100vh; display:flex;
+    background-color:#1e1e1e; color:white;
+}
+
+.sidebar {
+    width:300px; background:rgba(30,30,30,0.95); padding:20px; height:100vh; overflow-y:auto; 
+    box-sizing:border-box; border-right:2px solid rgba(255,255,255,0.2);
+}
+.sidebar h3 {text-align:center;margin-bottom:15px;font-size:22px;}
+
+.clear-btn, .new-chat-btn {width:100%; margin-bottom:10px; padding:8px 10px; border:none; border-radius:5px; cursor:pointer;}
+.clear-btn{background:#fff; color:#000;} .clear-btn:hover{background:#eee;}
+.new-chat-btn{background:#fff; color:#000;} .new-chat-btn:hover{background:#eee;}
+
+.history-list {margin-top:10px;}
+.chat-item {
+    background:rgba(255,255,255,0.1); padding:8px 12px; margin-bottom:10px; border-radius:10px;
+    display:flex; justify-content:space-between; align-items:center;
+}
+.chat-item span {flex:1; word-break:break-word; font-size:14px;}
+.chat-item button {background:#ff6b6b; border:none; color:white; padding:3px 8px; border-radius:5px; cursor:pointer;}
+.chat-item button:hover{background:#ff3b3b;}
+
+.container {
+    flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:30px;
+}
+.logout-btn {
+    position: fixed; top:20px; right:30px; padding:10px 20px; font-size:16px; border:none;
+    border-radius:10px; background-color:#ff6b81; color:white; cursor:pointer; font-weight:bold; transition:0.3s;
+}
+.logout-btn:hover{background-color:#ff3b3b;}
+
+.news-form { width:600px; position:relative; }
+textarea {
+    width:100%; min-height:180px; border-radius:12px; border:none; padding:12px; font-size:16px; resize:none;
+}
+#imagePreview {
+    position:absolute; top:5px; left:5px; width:80px; height:80px; object-fit:cover; border-radius:5px;
+    border: 2px solid #fff;
+}
+#removeImage {
+    position:absolute; top:0; right:0; background:#ff6b6b; color:white; border:none; border-radius:50%;
+    width:22px; height:22px; cursor:pointer; font-weight:bold; font-size:14px; line-height:22px;
+}
+
+.buttons-area { display:flex; gap:20px; justify-content:center; margin-top:10px; }
+.upload-btn, .check-btn {
+    padding:10px 20px; border:none; border-radius:8px; cursor:pointer; font-weight:bold;
+}
+.upload-btn { background:#ff9f43; color:white; }
+.upload-btn:hover{background:#ff6b6b;}
+.check-btn { background:#6c5ce7; color:white; }
+.check-btn:hover{background:#341f97;}
+
+.result { margin-top:20px; font-weight:bold; font-size:20px; }
+.result.real { color:#4cd137; }
+.result.fake { color:#ff6b6b; }
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+<form action="{{ url_for('clear_history') }}" method="get"><button class="clear-btn">Clear All</button></form>
+<form action="{{ url_for('news') }}" method="get"><button class="new-chat-btn" type="submit">+ New Chat</button></form>
+
+<h3>History</h3>
+<div class="history-list">
+{% for item in history %}
+<div class="chat-item">
+    <span>{{ item.title }}</span>
+    <span class="{% if item.result=='Real' %}result-real{% else %}result-fake{% endif %}">{{ item.result }}</span>
+    <a href="{{ url_for('delete', index=loop.index0) }}"><button>Delete</button></a>
+</div>
+{% endfor %}
+</div>
+</div>
+
+<div class="container">
+<form action="{{ url_for('logout') }}" method="get"><button class="logout-btn">Logout</button></form>
+
+<h1>📰 Detect Fake News Instantly</h1>
+
+<form class="news-form" method="POST" action="{{ url_for('news') }}" enctype="multipart/form-data">
+<textarea name="news" placeholder="Enter news text here or just upload a photo...">{{ input_text or '' }}</textarea>
+
+{% if uploaded_image %}
+<div style="position:relative; display:inline-block;">
+<img src="{{ uploaded_image }}" id="imagePreview">
+<button type="button" id="removeImage" onclick="removeImage()">×</button>
+</div>
+{% endif %}
+
+<div class="buttons-area">
+<input type="file" name="news_image" id="fileInput" style="display:none;" onchange="previewImage(event)">
+<button type="button" class="upload-btn" onclick="document.getElementById('fileInput').click();">Upload Photo</button>
+<button type="submit" class="check-btn">Check News</button>
+</div>
+</form>
+
+{% if prediction %}
+<div class="result {% if 'Fake' in prediction %}fake{% else %}real{% endif %}">{{ prediction }}</div>
+{% endif %}
+
+<script>
+function previewImage(event){
+  const file = event.target.files[0];
+  if(file){
+    const reader = new FileReader();
+    reader.onload = function(e){
+      let form = document.querySelector('.news-form');
+      let img = document.getElementById('imagePreview');
+      let btn = document.getElementById('removeImage');
+      if(!img){
+        const wrapper = document.createElement('div');
+        wrapper.style.position = 'relative';
+        wrapper.style.display = 'inline-block';
+        img = document.createElement('img');
+        img.id = 'imagePreview';
+        img.style.width='80px';
+        img.style.height='80px';
+        img.style.objectFit='cover';
+        img.style.border='2px solid #fff';
+        img.style.borderRadius='5px';
+        wrapper.appendChild(img);
+
+        btn = document.createElement('button');
+        btn.id = 'removeImage';
+        btn.type='button';
+        btn.innerHTML='×';
+        btn.onclick=removeImage;
+        btn.style.position='absolute';
+        btn.style.top='0px';
+        btn.style.right='0px';
+        btn.style.width='22px';
+        btn.style.height='22px';
+        btn.style.background='#ff6b6b';
+        btn.style.color='white';
+        btn.style.border='none';
+        btn.style.borderRadius='50%';
+        btn.style.cursor='pointer';
+        btn.style.fontWeight='bold';
+        btn.style.fontSize='14px';
+        btn.style.lineHeight='22px';
+        wrapper.appendChild(btn);
+
+        form.insertBefore(wrapper, form.querySelector('.buttons-area'));
+      }
+      img.src = e.target.result;
+    }
+    reader.readAsDataURL(file);
+  }
+}
+
+function removeImage(){
+    const img = document.getElementById('imagePreview');
+    const btn = document.getElementById('removeImage');
+    if(img) img.parentNode.remove();
+    if(btn) btn.remove();
+    document.getElementById('fileInput').value = "";
+}
+</script>
+
+
+</body>
+</html>  

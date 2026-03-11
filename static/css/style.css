@@ -1,0 +1,150 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(120deg, #111111, #1a1a1a);
+  color: #fff;
+  overflow-x: hidden;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKlvciQmQP1ZTW1KjE6d4ckPUIUh-zgDzLSA&s') center/cover no-repeat;
+  opacity: 0.2;
+  z-index: -1;
+}
+
+/* 🔹 Navbar */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 10;
+  background: transparent;
+  transition: all 0.4s ease;
+}
+
+nav.scrolled {
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
+  padding: 15px 60px;
+}
+
+nav .nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 60px;
+}
+
+nav .logo {
+  font-size: 1.8em;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* 🔹 Menu Links */
+nav ul {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 55px; /* ⬅️ Increased from 45 to 55 for more gap */
+  margin: 0;
+  padding: 0;
+}
+
+nav ul li {
+  position: relative;
+}
+
+nav ul li a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s;
+  padding: 8px 14px; /* ⬅️ added internal padding */
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+  color: #ffde59;
+  font-weight: 600;
+  border-bottom: 2px solid #ffde59;
+}
+
+/* 🔹 Login & SignUp Buttons */
+nav .buttons {
+  display: flex;
+  gap: 18px; /* Space between Login and Signup */
+  margin-left: 35px; /* ⬅️ Space after Contact link */
+}
+
+nav .login-btn {
+  border: 2px solid #fff;
+  background: transparent;
+  color: #fff;
+  padding: 8px 20px;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+nav .login-btn:hover {
+  background: #fff;
+  color: #000;
+}
+
+nav .signup-btn {
+  background: #ffde59;
+  color: #000;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+nav .signup-btn:hover {
+  background: #ffd633;
+}
+
+/* 🔹 Page Box */
+.page-box {
+  margin-top: 140px;
+  text-align: center;
+  background: rgba(255,255,255,0.1);
+  padding: 60px;
+  border-radius: 25px;
+  backdrop-filter: blur(10px);
+  width: 80%;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.page-box h1, .page-box h2 {
+  color: #ffde59;
+  font-size: 2.2em;
+  margin-bottom: 20px;
+}
+
+.page-box p {
+  font-size: 1.1em;
+  line-height: 1.8em;
+  color: #eaeaea;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #000;
+  color: #aaa;
+  margin-top: 60px;
+}

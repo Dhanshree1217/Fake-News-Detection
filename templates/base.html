@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fake News Detector</title>
+
+  <style>
+   body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    color: white;
+    background: linear-gradient(135deg, #1e1e1e, #2c2c2c, #3a3a3a);
+}
+
+/* Background image overlay like your signup page */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('https://img.freepik.com/free-vector/gradient-geometrical-shapes-dark-background_23-2148423541.jpg') 
+                center/cover no-repeat;
+    opacity: 0.2;         /* transparent dark overlay look */
+    z-index: -1;
+}
+
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 60px;
+      background: rgba(0, 0, 0, 0.6);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    header h2 {
+      color: #00c3ff;
+      font-weight: 700;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: white;
+      margin: 0 15px;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #00c3ff;
+    }
+
+    .auth-buttons {
+      display: flex;
+      gap: 15px;
+      margin-right: 60px;
+    }
+
+    .auth-buttons a {
+      padding: 8px 18px;
+      border-radius: 25px;
+      background: #00c3ff;
+      color: white;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .auth-buttons a:hover {
+      background: white;
+      color: #00c3ff;
+    }
+
+    main {
+      flex: 1;
+      padding: 60px 80px;
+    }
+
+    footer {
+      background: rgba(0, 0, 0, 0.7);
+      padding: 15px;
+      font-size: 14px;
+      color: #ddd;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h2>Fake News Detector</h2>
+    <nav>
+      <a href="{{ url_for('welcome') }}">Home</a>
+      <a href="{{ url_for('how_it_works') }}">How It Works</a>
+      <a href="{{ url_for('about') }}">About</a>
+      <a href="{{ url_for('contact') }}">Contact</a>
+    </nav>
+
+    <!--  LOGIN + SIGNUP buttons shifted left -->
+    <div class="auth-buttons">
+      <a href="{{ url_for('login') }}">Login</a>
+      <a href="{{ url_for('signup') }}">Sign Up</a>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>
+    © 2025 Fake News Detector 
+  </footer>
+</body>
+</html>

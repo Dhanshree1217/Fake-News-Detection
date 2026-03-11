@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fake News Detection</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(120deg, #111111, #1a1a1a);
+      color: #fff;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKlvciQmQP1ZTW1KjE6d4ckPUIUh-zgDzLSA&s') center/cover no-repeat;
+      opacity: 0.2;
+      z-index: -1;
+    }
+
+    /* 🔹 Navbar */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 10;
+      transition: all 0.4s ease;
+      background: transparent;
+    }
+
+    nav.scrolled {
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(10px);
+      padding: 15px 60px;
+    }
+
+    nav .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 25px 60px;
+      flex-wrap: wrap;
+    }
+
+    nav .logo {
+      font-size: 1.8em;
+      font-weight: 700;
+      letter-spacing: 1px;
+      flex: 1;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 30px; /* increased spacing between links */
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+      padding: 8px 14px; /* added padding for clickable area */
+    }
+
+    nav ul li a:hover {
+      color: #ffde59;
+    }
+
+    nav .buttons {
+      display: flex;
+      gap: 20px; /* added little more space between login and signup */
+    }
+
+    nav .buttons a {
+      padding: 10px 25px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    nav .buttons .login {
+      border: 1px solid #fff;
+      color: #fff;
+    }
+
+    nav .buttons .login:hover {
+      background: #fff;
+      color: #000;
+    }
+
+    nav .buttons .signup {
+      background: #ffde59;
+      color: #333;
+    }
+
+    nav .buttons .signup:hover {
+      background: #ffe88a;
+    }
+
+    /* 🔹 Hero Section */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      padding: 180px 60px 120px; /* increased vertical spacing */
+      text-align: left;
+      gap: 80px; /* increased gap between image and text */
+      animation: fadeIn 1.5s ease;
+    }
+
+    .hero-text {
+      max-width: 600px;
+    }
+
+    .hero-text h1 {
+      font-size: 3.2em;
+      line-height: 1.3;
+      margin-bottom: 25px;
+    }
+
+    .hero-text p {
+      font-size: 1.2em;
+      color: #e5e5e5;
+      margin-bottom: 35px;
+    }
+
+    .hero-text .cta {
+      background: #ffde59;
+      color: #333;
+      font-weight: 700;
+      padding: 14px 35px;
+      border-radius: 30px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .hero-text .cta:hover {
+      background: #ffe88a;
+    }
+
+    .hero img {
+      width: 460px;
+      max-width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      animation: floatImage 4s ease-in-out infinite;
+    }
+
+    /* 🔹 Info Cards */
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+      padding: 100px 40px; /* more top-bottom padding */
+      background: #fff;
+      color: #333;
+    }
+
+    .card {
+      width: 320px;
+      background: #f8f8f8;
+      border-radius: 20px;
+      text-align: center;
+      padding: 30px;
+      transition: transform 0.3s, box-shadow 0.3s;
+      animation: fadeUp 1.5s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    .card i {
+      font-size: 2.2em;
+      color: #2575fc;
+      margin-bottom: 15px;
+    }
+
+    .card h3 {
+      margin-top: 15px;
+      color: #2575fc;
+    }
+
+    .card p {
+      color: #555;
+      font-size: 0.95em;
+      line-height: 1.6em;
+    }
+
+    /* 🔹 About Section */
+    .about {
+      text-align: center;
+      padding: 100px 30px; /* more breathing space */
+      background: linear-gradient(120deg, #1c1c1c, #000000);
+    }
+
+    .about h2 {
+      color: #ffde59;
+      font-size: 2.2em;
+      margin-bottom: 30px;
+    }
+
+    .about p {
+      max-width: 850px;
+      margin: 0 auto;
+      font-size: 1.1em;
+      line-height: 1.9em;
+      color: #f5f5f5;
+    }
+
+    /* 🔹 Footer */
+    footer {
+      background: #111;
+      color: #bbb;
+      text-align: center;
+      padding: 40px;
+      font-size: 0.95em;
+      letter-spacing: 0.3px;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(60px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatImage {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .hero { flex-direction: column-reverse; text-align: center; padding: 140px 30px 80px; }
+      .hero-text h1 { font-size: 2.3em; }
+      nav .nav-container { flex-direction: column; gap: 15px; }
+      nav ul { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      .cards { flex-direction: column; align-items: center; }
+      .card { width: 90%; }
+    }
+  </style>
+</head>
+
+<body>
+  <nav id="navbar">
+    <div class="nav-container">
+      <div class="logo">Fake News Detector</div>
+      <ul>
+        <li><a href="{{ url_for('welcome') }}">Home</a></li>
+        <li><a href="{{ url_for('how_it_works') }}">How It Works</a></li>
+        <li><a href="{{ url_for('about') }}">About</a></li>
+        <li><a href="{{ url_for('contact') }}">Contact</a></li>
+      </ul>
+      <div class="buttons">
+        <a href="{{ url_for('login') }}" class="login">Login</a>
+        <a href="{{ url_for('signup') }}" class="signup">Sign Up</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 🔹 Hero -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Detect Fake News with AI Precision</h1>
+      <p>Stay ahead of misinformation. Our AI-based system verifies and detects fake news in real-time across English, Hindi, and Marathi.</p>
+      <a href="{{ url_for('login') }}" class="cta">Get Started</a>
+    </div>
+    <img src="https://img-c.udemycdn.com/course/750x422/5646052_2347.jpg" alt="Fake News Image">
+  </section>
+
+  <!-- 🔹 Info Cards -->
+  <section class="cards">
+    <div class="card">
+      <i class="fas fa-bolt"></i>
+      <h3>Real-time Detection</h3>
+      <p>Analyze headlines instantly and identify misleading or fake content before it spreads.</p>
+    </div>
+    <div class="card">
+      <i class="fas fa-language"></i>
+      <h3>Multi-language Support</h3>
+      <p>Supports English, Hindi, and Marathi for wide accessibility and accurate analysis.</p>
+    </div>
+    <div class="card">
+      <i class="fas fa-robot"></i>
+      <h3>AI-Powered Models</h3>
+      <p>Powered by deep learning trained on verified sources for highly accurate results.</p>
+    </div>
+    <div class="card">
+      <i class="fas fa-database"></i>
+      <h3>Extensive Dataset</h3>
+      <p>Built with a large and diverse dataset to enhance accuracy across news categories.</p>
+    </div>
+    <div class="card">
+      <i class="fas fa-user-shield"></i>
+      <h3>Privacy Protection</h3>
+      <p>Ensures user data is secure and never shared with third parties.</p>
+    </div>
+    <div class="card">
+      <i class="fas fa-chart-line"></i>
+      <h3>Performance Insights</h3>
+      <p>Get detailed analytics on detection accuracy and model improvements over time.</p>
+    </div>
+  </section>
+
+  <!-- 🔹 About -->
+  <section class="about">
+    <h2>About Our Platform</h2>
+    <p>
+      Our Fake News Detection system helps protect users from misinformation and false claims online.
+      Using advanced Natural Language Processing (NLP) and Machine Learning models,
+      it classifies news articles as real or fake instantly, ensuring information integrity across multiple languages.
+    </p>
+  </section>
+
+  <!-- 🔹 Footer -->
+  <footer>
+    © 2025 Fake News Detector | All Rights Reserved
+  </footer>
+
+  <script>
+    window.addEventListener('scroll', function() {
+      const navbar = document.getElementById('navbar');
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+    });
+  </script>
+</body>
+</html>

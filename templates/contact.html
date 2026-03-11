@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Contact Us</h1>
+<p>
+Have feedback, questions, or partnership ideas?  
+We’d love to hear from you — let’s build a reliable digital future together.
+</p>
+
+<form style="max-width:500px;margin:30px auto;text-align:left;">
+  <input type="text" placeholder="Your Name" required 
+         style="width:100%;padding:12px;margin:10px 0;border-radius:10px;border:none;">
+  <input type="email" placeholder="Your Email" required 
+         style="width:100%;padding:12px;margin:10px 0;border-radius:10px;border:none;">
+  <textarea placeholder="Your Message" rows="4"
+            style="width:100%;padding:12px;margin:10px 0;border-radius:10px;border:none;"></textarea>
+  <button type="submit"
+          style="padding:12px 25px;border:none;border-radius:25px;background:#00c3ff;color:white;font-weight:700;">
+    Send Message
+  </button>
+</form>
+
+<img src="https://engineering.ucdavis.edu/sites/g/files/dgvnsk2151/files/styles/sf_landscape_16x9/public/media/images/413f7eda-5991-660f-a0e9-36d5a7ee2754.png?h=e1043f6d&itok=0jrdgkk5" 
+     alt="Contact Image"
+     style="width:200px;margin-top:60px;">
+
+{% endblock %}
