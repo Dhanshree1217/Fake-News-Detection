@@ -1,27 +1,179 @@
 {% extends "base.html" %}
 {% block content %}
 
-<h1>Contact Us</h1>
-<p>
-Have feedback, questions, or partnership ideas?  
-We’d love to hear from you — let’s build a reliable digital future together.
-</p>
+<style>
+  .contact-hero {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  .contact-hero h1 {
+    font-size: 42px;
+    font-weight: 800;
+    background: linear-gradient(90deg, #00c3ff, #ffffff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 12px;
+  }
+  .contact-hero p {
+    font-size: 17px;
+    color: #ccc;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.8;
+  }
 
-<form style="max-width:500px;margin:30px auto;text-align:left;">
-  <input type="text" placeholder="Your Name" required 
-         style="width:100%;padding:12px;margin:10px 0;border-radius:10px;border:none;">
-  <input type="email" placeholder="Your Email" required 
-         style="width:100%;padding:12px;margin:10px 0;border-radius:10px;border:none;">
-  <textarea placeholder="Your Message" rows="4"
-            style="width:100%;padding:12px;margin:10px 0;border-radius:10px;border:none;"></textarea>
-  <button type="submit"
-          style="padding:12px 25px;border:none;border-radius:25px;background:#00c3ff;color:white;font-weight:700;">
-    Send Message
-  </button>
-</form>
+  .contact-wrapper {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    margin-bottom: 50px;
+  }
 
-<img src="https://engineering.ucdavis.edu/sites/g/files/dgvnsk2151/files/styles/sf_landscape_16x9/public/media/images/413f7eda-5991-660f-a0e9-36d5a7ee2754.png?h=e1043f6d&itok=0jrdgkk5" 
-     alt="Contact Image"
-     style="width:200px;margin-top:60px;">
+  .contact-form-box {
+    background: rgba(0, 195, 255, 0.07);
+    border: 1px solid rgba(0, 195, 255, 0.25);
+    border-radius: 20px;
+    padding: 36px 32px;
+    width: 420px;
+    backdrop-filter: blur(8px);
+  }
+  .contact-form-box h3 {
+    color: #00c3ff;
+    font-size: 20px;
+    margin: 0 0 24px;
+    text-align: center;
+  }
+  .contact-form-box input,
+  .contact-form-box textarea {
+    width: 100%;
+    padding: 13px 16px;
+    margin: 8px 0;
+    border-radius: 12px;
+    border: 1px solid rgba(0,195,255,0.3);
+    background: rgba(255,255,255,0.07);
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+    transition: border 0.3s;
+  }
+  .contact-form-box input::placeholder,
+  .contact-form-box textarea::placeholder {
+    color: #aaa;
+  }
+  .contact-form-box input:focus,
+  .contact-form-box textarea:focus {
+    border-color: #00c3ff;
+  }
+  .contact-form-box textarea {
+    resize: vertical;
+    min-height: 110px;
+  }
+  .contact-form-box button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 14px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #00c3ff, #0077ff);
+    color: white;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    transition: opacity 0.3s ease, transform 0.2s ease;
+  }
+  .contact-form-box button:hover {
+    opacity: 0.88;
+    transform: scale(1.02);
+  }
+
+  .contact-info-box {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 280px;
+  }
+  .contact-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+  }
+  .info-card {
+    background: rgba(0,0,0,0.35);
+    border: 1px solid rgba(0,195,255,0.2);
+    border-radius: 14px;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: transform 0.3s;
+  }
+  .info-card:hover {
+    transform: translateX(6px);
+  }
+  .info-card .info-icon {
+    font-size: 28px;
+  }
+  .info-card h4 {
+    margin: 0 0 4px;
+    font-size: 14px;
+    color: #00c3ff;
+  }
+  .info-card p {
+    margin: 0;
+    font-size: 13px;
+    color: #bbb;
+  }
+</style>
+
+<div class="contact-hero">
+  <h1>Contact Us</h1>
+  <p>Have feedback, questions, or partnership ideas? We'd love to hear from you — let's build a reliable digital future together.</p>
+</div>
+
+<div class="contact-wrapper">
+
+  <div class="contact-form-box">
+    <h3>Send Us a Message</h3>
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <input type="text" placeholder="Subject">
+      <textarea placeholder="Your Message"></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </div>
+
+  <div class="contact-info-box">
+    <img src="https://images.unsplash.com/photo-1423666639041-f56000c27a9a?w=600&q=80" alt="Contact" class="contact-img">
+
+    <div class="info-card">
+      <div class="info-icon">📧</div>
+      <div>
+        <h4>Email Us</h4>
+        <p>support@fakenewsdetector.com</p>
+      </div>
+    </div>
+    <div class="info-card">
+      <div class="info-icon">📍</div>
+      <div>
+        <h4>Location</h4>
+        <p>Pune, Maharashtra, India</p>
+      </div>
+    </div>
+    <div class="info-card">
+      <div class="info-icon">🕐</div>
+      <div>
+        <h4>Working Hours</h4>
+        <p>Mon – Fri, 9 AM – 6 PM</p>
+      </div>
+    </div>
+  </div>
+
+</div>
 
 {% endblock %}
