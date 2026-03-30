@@ -1,33 +1,172 @@
 {% extends "base.html" %}
 {% block content %}
 
-<h1>How It Works</h1>
-<p>
-Our <b>Fake News Detection System</b> uses a trained Machine Learning model that can intelligently analyze 
-the content of any news article and classify it as <b>Real</b> or <b>Fake</b>.  
-It processes both text and linguistic patterns to ensure accurate predictions.
-</p>
+<style>
+  .hiw-hero {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+  .hiw-hero h1 {
+    font-size: 42px;
+    font-weight: 800;
+    background: linear-gradient(90deg, #00c3ff, #ffffff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 12px;
+  }
+  .hiw-hero p {
+    font-size: 17px;
+    color: #ccc;
+    max-width: 680px;
+    margin: 0 auto;
+    line-height: 1.8;
+  }
 
-<ul style="list-style:none;font-size:18px;line-height:1.8em;padding:0;">
-  <li>📰 <b>Step 1:</b> Enter or paste any news content or headline you want to verify.</li>
-  <li>⚙️ <b>Step 2:</b> The system converts the text into feature vectors using NLP techniques.</li>
-  <li>🤖 <b>Step 3:</b> The pre-trained Machine Learning model predicts whether it’s <b>Fake</b> or <b>Real</b>.</li>
-  <li>📊 <b>Step 4:</b> You instantly get a result with confidence percentage.</li>
-</ul>
+  .steps-grid {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin: 40px 0;
+  }
+  .step-card {
+    background: rgba(0, 195, 255, 0.07);
+    border: 1px solid rgba(0, 195, 255, 0.25);
+    border-radius: 18px;
+    padding: 28px 24px;
+    width: 220px;
+    text-align: center;
+    backdrop-filter: blur(8px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .step-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0, 195, 255, 0.25);
+  }
+  .step-icon {
+    font-size: 42px;
+    margin-bottom: 14px;
+  }
+  .step-number {
+    font-size: 12px;
+    color: #00c3ff;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .step-card h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #fff;
+    margin: 0 0 10px;
+  }
+  .step-card p {
+    font-size: 14px;
+    color: #bbb;
+    line-height: 1.6;
+    margin: 0;
+  }
 
-<div style="display:flex;justify-content:center;gap:30px;margin-top:40px;flex-wrap:wrap;">
-  <img src="https://sp.yimg.com/ib/th/id/OIP.CTGi9zkOFgZOYEdE9l6MkQHaGp?pid=Api&w=148&h=148&c=7&dpr=2&rs=1"
-       alt="Fake News Detection Illustration 1"
-       style="width:260px;height:230px;object-fit:cover;border-radius:15px;box-shadow:0 0 20px rgba(255,255,255,0.3);">
+  .hiw-images {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin: 50px 0 30px;
+  }
+  .hiw-img-card {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+    width: 300px;
+    height: 200px;
+  }
+  .hiw-img-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+  .hiw-img-card:hover img {
+    transform: scale(1.07);
+  }
+  .hiw-img-card .img-label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.75));
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 20px 14px 10px;
+  }
 
-  <img src="https://up.yimg.com/ib/th/id/OIP.D6gXlBNn_ybVEvI0bU67vgHaF7?pid=Api&rs=1&c=1&qlt=95&w=141&h=113"
-       alt="Fake News Detection Illustration 2"
-       style="width:260px;height:230px;object-fit:cover;border-radius:15px;box-shadow:0 0 20px rgba(255,255,255,0.3);">
+  .hiw-footer-text {
+    text-align: center;
+    font-size: 16px;
+    color: #ccc;
+    max-width: 680px;
+    margin: 0 auto 20px;
+    line-height: 1.8;
+    background: rgba(0,0,0,0.3);
+    border-radius: 14px;
+    padding: 20px 30px;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+</style>
+
+<div class="hiw-hero">
+  <h1>How It Works</h1>
+  <p>Our <strong>Fake News Detection System</strong> uses Machine Learning and NLP to intelligently analyze news content and classify it as <strong>Real</strong> or <strong>Fake</strong> — instantly and accurately.</p>
 </div>
 
-<p style="margin-top:40px;font-size:17px;max-width:700px;margin-left:auto;margin-right:auto;">
-This system empowers users to verify online information quickly and helps combat the spread of misinformation.
-It’s fast, accurate, and built for real-world use.
-</p>
+<div class="steps-grid">
+  <div class="step-card">
+    <div class="step-icon">📰</div>
+    <div class="step-number">Step 01</div>
+    <h3>Enter News</h3>
+    <p>Paste any news headline or article you want to verify.</p>
+  </div>
+  <div class="step-card">
+    <div class="step-icon">⚙️</div>
+    <div class="step-number">Step 02</div>
+    <h3>NLP Processing</h3>
+    <p>Text is converted into feature vectors using TF-IDF techniques.</p>
+  </div>
+  <div class="step-card">
+    <div class="step-icon">🤖</div>
+    <div class="step-number">Step 03</div>
+    <h3>AI Analysis</h3>
+    <p>Our ML model + Gemini AI predicts whether it's Fake or Real.</p>
+  </div>
+  <div class="step-card">
+    <div class="step-icon">📊</div>
+    <div class="step-number">Step 04</div>
+    <h3>Get Result</h3>
+    <p>Instant result with confidence percentage is displayed.</p>
+  </div>
+</div>
+
+<div class="hiw-images">
+  <div class="hiw-img-card">
+    <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=600&q=80" alt="News Analysis">
+    <div class="img-label">News Analysis</div>
+  </div>
+  <div class="hiw-img-card">
+    <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&q=80" alt="AI Detection">
+    <div class="img-label">AI Detection</div>
+  </div>
+  <div class="hiw-img-card">
+    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=80" alt="Data Insights">
+    <div class="img-label">Data Insights</div>
+  </div>
+</div>
+
+<div class="hiw-footer-text">
+  This system empowers users to verify online information quickly and helps combat the spread of misinformation. It's fast, accurate, and built for real-world use.
+</div>
 
 {% endblock %}
