@@ -43,20 +43,20 @@ try:
     gemini_api_key = os.getenv('GEMINI_API_KEY')  # Set this in your environment
     if gemini_api_key:
         gemini_detector = GeminiNewsDetector(gemini_api_key)
-        print("✅ Gemini API initialized successfully.")
+        print("[OK] Gemini API initialized successfully.")
     else:
-        print("⚠️ GEMINI_API_KEY not found. Gemini detection disabled.")
+        print("[WARN] GEMINI_API_KEY not found. Gemini detection disabled.")
 except Exception as e:
-    print(f"❌ Gemini initialization failed: {e}")
+    print(f"[ERROR] Gemini initialization failed: {e}")
     gemini_detector = None
 
 try:
     if os.path.exists(MODEL_PATH) and os.path.exists(VECTORIZER_PATH):
         model = joblib.load(MODEL_PATH)
         vectorizer = joblib.load(VECTORIZER_PATH)
-        print("✅ Model and vectorizer loaded successfully.")
+        print("[OK] Model and vectorizer loaded successfully.")
     else:
-        print("⚠️ Model/vectorizer not found. Training on Kaggle dataset...")
+        print("[WARN] Model/vectorizer not found. Training...")
 
         print("Training new model...")
         os.system('python simple_train.py')
@@ -70,7 +70,7 @@ try:
             print("Model training failed")
             model, vectorizer = None, None
 except Exception as e:
-    print("❌ ERROR loading/training model:", e)
+    print("[ERROR] loading/training model:", e)
     model, vectorizer = None, None
 
 # -------------------------------------------------
