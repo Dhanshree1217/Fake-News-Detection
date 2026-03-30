@@ -14,7 +14,7 @@
     body {
       margin: 0;
       font-family: 'Poppins', sans-serif;
-      background: linear-gradient(120deg, #111111, #1a1a1a);
+      background: #0d0d0d;
       color: #fff;
       overflow-x: hidden;
       position: relative;
@@ -170,42 +170,100 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 40px;
-      padding: 100px 40px; /* more top-bottom padding */
-      background: #fff;
-      color: #333;
+      gap: 30px;
+      padding: 90px 60px;
+      background: #ffffff;
+      position: relative;
+      z-index: 1;
+      color: #fff;
+    }
+
+    .cards-title {
+      width: 100%;
+      text-align: center;
+      font-size: 2em;
+      font-weight: 700;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, #0077ff, #00c3ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .cards-subtitle {
+      width: 100%;
+      text-align: center;
+      color: #555;
+      font-size: 1em;
+      margin-bottom: 40px;
     }
 
     .card {
-      width: 320px;
-      background: #f8f8f8;
+      width: 300px;
       border-radius: 20px;
-      text-align: center;
-      padding: 30px;
-      transition: transform 0.3s, box-shadow 0.3s;
-      animation: fadeUp 1.5s ease;
+      overflow: hidden;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(0,195,255,0.15);
+      backdrop-filter: blur(10px);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      animation: fadeUp 1.2s ease;
     }
 
     .card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      transform: translateY(-10px);
+      box-shadow: 0 16px 40px rgba(0,195,255,0.2);
+      border-color: rgba(0,195,255,0.5);
     }
 
-    .card i {
-      font-size: 2.2em;
-      color: #2575fc;
-      margin-bottom: 15px;
+    .card-img-wrap {
+      position: relative;
+      width: 100%;
+      height: 170px;
+      overflow: hidden;
     }
 
-    .card h3 {
-      margin-top: 15px;
-      color: #2575fc;
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
     }
 
-    .card p {
-      color: #555;
-      font-size: 0.95em;
-      line-height: 1.6em;
+    .card:hover .card-img-wrap img {
+      transform: scale(1.08);
+    }
+
+    .card-img-wrap .card-icon-overlay {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      background: rgba(0,0,0,0.55);
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3em;
+      color: #00c3ff;
+      backdrop-filter: blur(4px);
+    }
+
+    .card-body {
+      padding: 20px 22px 24px;
+    }
+
+    .card-body h3 {
+      margin: 0 0 10px;
+      font-size: 1.05em;
+      color: #00c3ff;
+      font-weight: 700;
+    }
+
+    .card-body p {
+      color: #bbb;
+      font-size: 0.88em;
+      line-height: 1.7em;
+      margin: 0;
     }
 
     /* 🔹 About Section */
@@ -299,35 +357,73 @@
 
   <!-- 🔹 Info Cards -->
   <section class="cards">
+    <div class="cards-title">Why Choose Us</div>
+    <div class="cards-subtitle">Powerful features built to fight misinformation at every level</div>
+
     <div class="card">
-      <i class="fas fa-bolt"></i>
-      <h3>Real-time Detection</h3>
-      <p>Analyze headlines instantly and identify misleading or fake content before it spreads.</p>
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=600&q=80" alt="Real-time Detection">
+        <div class="card-icon-overlay"><i class="fas fa-bolt"></i></div>
+      </div>
+      <div class="card-body">
+        <h3>Real-time Detection</h3>
+        <p>Analyze headlines instantly and identify misleading or fake content before it spreads.</p>
+      </div>
     </div>
+
     <div class="card">
-      <i class="fas fa-language"></i>
-      <h3>Multi-language Support</h3>
-      <p>Supports English, Hindi, and Marathi for wide accessibility and accurate analysis.</p>
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=600&q=80" alt="Multi-language">
+        <div class="card-icon-overlay"><i class="fas fa-language"></i></div>
+      </div>
+      <div class="card-body">
+        <h3>Multi-language Support</h3>
+        <p>Supports English, Hindi, and Marathi for wide accessibility and accurate analysis.</p>
+      </div>
     </div>
+
     <div class="card">
-      <i class="fas fa-robot"></i>
-      <h3>AI-Powered Models</h3>
-      <p>Powered by deep learning trained on verified sources for highly accurate results.</p>
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=600&q=80" alt="AI Models">
+        <div class="card-icon-overlay"><i class="fas fa-robot"></i></div>
+      </div>
+      <div class="card-body">
+        <h3>AI-Powered Models</h3>
+        <p>Powered by deep learning trained on verified sources for highly accurate results.</p>
+      </div>
     </div>
+
     <div class="card">
-      <i class="fas fa-database"></i>
-      <h3>Extensive Dataset</h3>
-      <p>Built with a large and diverse dataset to enhance accuracy across news categories.</p>
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=80" alt="Dataset">
+        <div class="card-icon-overlay"><i class="fas fa-database"></i></div>
+      </div>
+      <div class="card-body">
+        <h3>Extensive Dataset</h3>
+        <p>Built with a large and diverse dataset to enhance accuracy across news categories.</p>
+      </div>
     </div>
+
     <div class="card">
-      <i class="fas fa-user-shield"></i>
-      <h3>Privacy Protection</h3>
-      <p>Ensures user data is secure and never shared with third parties.</p>
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=600&q=80" alt="Privacy">
+        <div class="card-icon-overlay"><i class="fas fa-user-shield"></i></div>
+      </div>
+      <div class="card-body">
+        <h3>Privacy Protection</h3>
+        <p>Ensures user data is secure and never shared with third parties.</p>
+      </div>
     </div>
+
     <div class="card">
-      <i class="fas fa-chart-line"></i>
-      <h3>Performance Insights</h3>
-      <p>Get detailed analytics on detection accuracy and model improvements over time.</p>
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=80" alt="Performance">
+        <div class="card-icon-overlay"><i class="fas fa-chart-line"></i></div>
+      </div>
+      <div class="card-body">
+        <h3>Performance Insights</h3>
+        <p>Get detailed analytics on detection accuracy and model improvements over time.</p>
+      </div>
     </div>
   </section>
 
