@@ -1,33 +1,181 @@
 {% extends "base.html" %}
 {% block content %}
 
-<h1>About Our Platform</h1>
-<p>
-Fake News Detector is built to help users identify false or misleading information using Machine Learning and NLP.
-We aim to make the internet a more trustworthy space by empowering people with truth detection tools.
-</p>
-<p>
-The system supports multiple languages like <b>English, Hindi, and Marathi</b> to reach users across regions.
-</p>
+<style>
+  .about-hero {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+  .about-hero h1 {
+    font-size: 42px;
+    font-weight: 800;
+    background: linear-gradient(90deg, #00c3ff, #ffffff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 12px;
+  }
+  .about-hero p {
+    font-size: 17px;
+    color: #ccc;
+    max-width: 680px;
+    margin: 0 auto;
+    line-height: 1.8;
+  }
 
-<section style="display:flex;justify-content:center;gap:25px;margin-top:50px;flex-wrap:wrap;">
-  <div style="width:260px;padding:20px;border-radius:15px;background:rgba(0,0,0,0.4);backdrop-filter:blur(6px);">
-    <h3 style="color:#00c3ff;">AI Innovation</h3>
-    <p>We use deep learning and NLP techniques to spot credibility cues in text.</p>
-  </div>
-  <div style="width:260px;padding:20px;border-radius:15px;background:rgba(0,0,0,0.4);backdrop-filter:blur(6px);">
-    <h3 style="color:#00c3ff;">Transparency</h3>
-    <p>Every result comes with a confidence score to ensure reliability.</p>
-  </div>
-  <div style="width:260px;padding:20px;border-radius:15px;background:rgba(0,0,0,0.4);backdrop-filter:blur(6px);">
-    <h3 style="color:#00c3ff;">Community Trust</h3>
-    <p>We aim to fight misinformation and promote media literacy globally.</p>
-  </div>
-</section>
+  .about-banner {
+    width: 100%;
+    max-width: 900px;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 20px;
+    display: block;
+    margin: 0 auto 50px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+  }
 
-<img src="https://engineering.ucdavis.edu/sites/g/files/dgvnsk2151/files/styles/sf_landscape_16x9/public/media/images/413f7eda-5991-660f-a0e9-36d5a7ee2754.png?h=e1043f6d&itok=0jrdgkk5" 
-     alt="Contact Image"
-     style="width:200px;margin-top:100px;">
+  .about-cards {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 50px;
+  }
+  .about-card {
+    background: rgba(0, 195, 255, 0.07);
+    border: 1px solid rgba(0, 195, 255, 0.25);
+    border-radius: 18px;
+    padding: 30px 24px;
+    width: 240px;
+    text-align: center;
+    backdrop-filter: blur(8px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .about-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0, 195, 255, 0.25);
+  }
+  .about-card .card-icon {
+    font-size: 44px;
+    margin-bottom: 16px;
+  }
+  .about-card h3 {
+    color: #00c3ff;
+    font-size: 18px;
+    margin: 0 0 10px;
+  }
+  .about-card p {
+    color: #bbb;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+  }
 
+  .about-team {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .team-card {
+    width: 200px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 6px 25px rgba(0,0,0,0.4);
+    background: rgba(0,0,0,0.35);
+    text-align: center;
+    transition: transform 0.3s ease;
+  }
+  .team-card:hover {
+    transform: translateY(-6px);
+  }
+  .team-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+  }
+  .team-card .team-info {
+    padding: 14px 10px;
+  }
+  .team-card .team-info h4 {
+    margin: 0 0 4px;
+    font-size: 15px;
+    color: #fff;
+  }
+  .team-card .team-info span {
+    font-size: 12px;
+    color: #00c3ff;
+  }
+
+  .about-section-title {
+    text-align: center;
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    margin: 40px 0 24px;
+  }
+</style>
+
+<div class="about-hero">
+  <h1>About Our Platform</h1>
+  <p>Fake News Detector is built to help users identify false or misleading information using Machine Learning and NLP. We aim to make the internet a more trustworthy space.</p>
+</div>
+
+<img src="https://images.unsplash.com/photo-1495020689067-958852a7765e?w=1200&q=80" alt="About Banner" class="about-banner">
+
+<div class="about-cards">
+  <div class="about-card">
+    <div class="card-icon">🧠</div>
+    <h3>AI Innovation</h3>
+    <p>We use deep learning and NLP techniques to spot credibility cues in text with high accuracy.</p>
+  </div>
+  <div class="about-card">
+    <div class="card-icon">🔍</div>
+    <h3>Transparency</h3>
+    <p>Every result comes with a confidence score so you always know how reliable the prediction is.</p>
+  </div>
+  <div class="about-card">
+    <div class="card-icon">🌐</div>
+    <h3>Multi-Language</h3>
+    <p>Supports English, Hindi, and Marathi to reach users across different regions of India.</p>
+  </div>
+  <div class="about-card">
+    <div class="card-icon">🤝</div>
+    <h3>Community Trust</h3>
+    <p>We fight misinformation and promote media literacy to build a more informed society.</p>
+  </div>
+</div>
+
+<div class="about-section-title">Our Technology Stack</div>
+<div class="about-team">
+  <div class="team-card">
+    <img src="https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=400&q=80" alt="AI Model">
+    <div class="team-info">
+      <h4>Gemini AI</h4>
+      <span>Primary Detector</span>
+    </div>
+  </div>
+  <div class="team-card">
+    <img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=400&q=80" alt="ML Model">
+    <div class="team-info">
+      <h4>TF-IDF + ML</h4>
+      <span>Fallback Model</span>
+    </div>
+  </div>
+  <div class="team-card">
+    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400&q=80" alt="NLP">
+    <div class="team-info">
+      <h4>NLP Pipeline</h4>
+      <span>Text Processing</span>
+    </div>
+  </div>
+  <div class="team-card">
+    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&q=80" alt="Analytics">
+    <div class="team-info">
+      <h4>Analytics</h4>
+      <span>Confidence Scoring</span>
+    </div>
+  </div>
+</div>
 
 {% endblock %}
